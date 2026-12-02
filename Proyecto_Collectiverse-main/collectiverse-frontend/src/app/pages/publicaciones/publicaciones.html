@@ -1,0 +1,47 @@
+<section class="page-head">
+  <div>
+    <h1>Publicaciones</h1>
+    <p class="muted">Ventas e intercambios de la comunidad.</p>
+  </div>
+  @if (auth.isLoggedIn()) {
+    <a routerLink="/publicar" class="btn btn-primary">+ Publicar</a>
+  } @else {
+    <a routerLink="/cuenta" [queryParams]="{ returnUrl: '/publicar' }" class="btn btn-ghost">Ingresa para publicar</a>
+  }
+</section>
+
+<form class="card filters" (submit)="onSearch($event)">
+  <label class="field grow">
+    <span>Usuario</span>
+    <input type="search" name="username" [value]="username()" (input)="username.set($any($event.target).value)" placeholder="coleccionista" />
+  </label>
+  <label class="field">
+    <span>Tipo</span>
+    <select [value]="typeFilter()" (change)="onTypeFilter($any($event.target).value)">
+      <option value="">Todos</option>
+      <option value="VENTA">Venta</option>
+      <option value="INTERCAMBIO">Intercambio</option>
+    </select>
+  </label>
+  <div class="actions">
+    <button type="submit" class="btn btn-primary">Buscar</button>
+    <button type="button" class="btn btn-ghost" (click)="clearFilters()">Limpiar</button>
+  </div>
+</form>
+
+@if (warning()) { <p class="alert alert-error">{{ warning() }}</p> }
+
+@if (loading()) {
+  <p class="muted center">Cargando publicaciones…</p>
+} @else if (error()) {
+  <p class="alert alert-error">{{ error() }}</p>
+} @else if (publications().length === 0) {
+  <p class="muted center">No se encontraron publicaciones.</p>
+} @else {
+  <p class="muted">{{ publications().length }} publicación(es)</p>
+  <div class="cards">
+    @for (p of publications(); track p.id) {
+      <app-publication-card [publication]="p" [product]="products().get(p.idProduct) ?? null" />
+    }
+  </div>
+}

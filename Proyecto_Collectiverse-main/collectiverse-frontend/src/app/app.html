@@ -1,0 +1,24 @@
+<header class="topbar">
+  <div class="container topbar-inner">
+    <a routerLink="/publicaciones" class="brand">Collective<span>verse</span></a>
+
+    <nav class="nav">
+      <a routerLink="/publicaciones" routerLinkActive="active">Publicaciones</a>
+      <a routerLink="/publicar" routerLinkActive="active">Publicar</a>
+      <a routerLink="/cuenta" routerLinkActive="active">Mi cuenta</a>
+    </nav>
+
+    <div class="session">
+      @if (auth.username(); as user) {
+        <span class="muted">Hola, <strong>{{ user }}</strong></span>
+        <button type="button" class="btn btn-ghost" (click)="logout()">Salir</button>
+      } @else {
+        <a routerLink="/cuenta" class="btn btn-primary">Identificarse</a>
+      }
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <router-outlet />
+</main>
